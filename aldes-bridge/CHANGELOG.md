@@ -4,6 +4,19 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.23.0] — 2026-11-30
+
+Stable de [0.23.0-beta2](../aldes-bridge-beta/CHANGELOG.md) : plausibilité des valeurs de télémétrie (zones et niveau ECS) et fin du log « reset usine » répété.
+
+### Ajouté
+- **Plages de plausibilité déclarées par le profil** : `telemetry.zone_temp_min`, `zone_temp_max`, `zone_zero_eps`, `zone_setpoint_max` (profil `tone-aquaair` : -30 / +60 °C, seuil 0,5 °C, consigne max 40 °C) et `hot_water_min` / `hot_water_max` (0 / 100 %). Une valeur hors plage est ignorée et la dernière valeur valide est conservée.
+
+### Corrigé
+- **Zones fantômes dans Home Assistant** (issue #82) : une trame de télémétrie aberrante (MT5–MT9 à 107 °C, -324 °C…) créait des entités `climate` retenues pendant une trame, modifiables depuis HA. Une zone n'est désormais active que si sa température mesurée est plausible et positive, ou si sa consigne est plausible — une température négative sans consigne (MT5 = -15,36 / UsC5 = 0) ne suffit plus.
+- **Valeurs de zone aberrantes** (complément #82) : le filtre s'applique aussi aux valeurs `MT*` / `UsC*` publiées dans HA, l'historique et l'UI, et plus seulement à la détection des zones. `0` reste valide (zone inactive / consigne éteinte). La discovery HA et l'API de rejeu partagent la même règle `zone_state` : une zone active via sa consigne apparaît aussi dans les thermostats, avec une température `null` tant qu'aucune mesure plausible n'est reçue.
+- **Niveau ECS aberrant (`NED` > 100 %)** (issue #86) : une trame isolée pouvait contenir `NED: 1600`, affiché tel quel dans l'entité HA « Niveau ECS », l'UI et l'historique. Pour les profils PAC uniquement, `NED` est borné par `hot_water_min` / `hot_water_max` ; une valeur hors plage est ignorée et la dernière valeur valide est conservée. Les profils VMC ne sont pas concernés.
+- **Log « reset usine » répété** (issue #82) : un épisode de 12 compteurs à zéro n'est traité qu'une fois (`reset_done`). La climatisation à 0 en hiver ne reloggue plus le reset à chaque payload, et aucun reset n'est appliqué quand l'offset et le total sont déjà nuls.
+
 ## [0.22.0] — 2026-11-26
 
 Stable de [0.22.0-beta1](../aldes-bridge-beta/CHANGELOG.md) : support des VMC double flux et pilotage de l'UI par le profil device.
