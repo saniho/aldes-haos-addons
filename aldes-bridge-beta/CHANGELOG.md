@@ -4,6 +4,12 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.23.0-beta2] — 2026-11-29
+
+### Corrigé
+- **Niveau ECS aberrant (`NED` > 100 %)** (issue #86) : une trame de télémétrie isolée pouvait contenir `NED: 1600`, affiché tel quel dans l'entité HA « Niveau ECS », l'UI et l'historique. Pour les profils PAC uniquement, `NED` est désormais borné par `telemetry.hot_water_min` / `hot_water_max` (0 / 100 dans le profil `tone-aquaair`) ; une valeur hors plage est ignorée et la dernière valeur valide est conservée. Les profils VMC ne sont pas concernés.
+- **Valeurs de zone aberrantes publiées** (complément #82) : le filtre de plausibilité s'applique désormais aux valeurs `MT*` / `UsC*`, et plus seulement à la détection des zones. Une température ou une consigne hors plage n'est plus publiée dans HA, l'historique ou l'UI, et la dernière valeur valide est conservée ; `0` reste valide (zone inactive / consigne éteinte). La discovery HA et l'API de rejeu partagent la même règle `zone_state` : une zone active via sa consigne apparaît aussi dans les thermostats, avec une température `null` tant qu'aucune mesure plausible n'est reçue.
+
 ## [0.23.0-beta1] — 2026-11-26
 
 ### Ajouté
