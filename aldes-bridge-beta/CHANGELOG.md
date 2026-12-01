@@ -4,6 +4,16 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.24.0-beta1] — 2026-12-01
+
+### Ajouté
+- **Pilotage de l'anti-légionelles depuis Home Assistant** (issue #77) : nouvelles entités MQTT `switch` « PAC Aldes Protection anti-légionelles » (`aldes/set/antil`, `on`/`off`) et `select` « PAC Aldes Jour traitement anti-légionelles » (`aldes/set/antil_day`, `Lundi`…`Dimanche`). Les commandes sont envoyées à la box avec la méthode `antilegio` (`params: ["0"]` ou `["1".."7"]`). L'état est dérivé de `AntiL` sur `aldes/state/antil` et `aldes/state/antil_day` ; le `binary_sensor` existant est repointé sur `state/antil` sans changer son `unique_id`. Le switch OFF mémorise le dernier jour actif et le restaure au prochain ON (défaut lundi).
+- **Gestion de l'anti-légionelles dans l'UI web** (issue #58) : le panneau « infos aldes » affiche le statut actif/inactif, permet d'activer/désactiver la protection et de choisir le jour du traitement. Choisir un jour active la protection, l'état et le jour étant portés par la même valeur `AntiL`.
+- **Jour anti-légionelles dans l'API de rejeu** : `indicator.antilegionelles_jour` expose le jour ISO (`1..7`) ou `null` quand la protection est inactive.
+
+### Changé
+- `aldes/state/sensor/AntiL` publie désormais la valeur brute `0..7` au lieu de la réduire à `1`/`0` : le jour n'est plus perdu pour les automatisations HA et l'historique.
+
 ## [0.23.0-beta2] — 2026-11-29
 
 ### Corrigé
