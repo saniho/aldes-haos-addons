@@ -4,6 +4,18 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.24.0] — 2026-12-07
+
+Stable de [0.24.0-beta1](../aldes-bridge-beta/CHANGELOG.md) : pilotage de l'anti-légionelles depuis Home Assistant et la WebUI.
+
+### Ajouté
+- **Anti-légionelles dans Home Assistant** (issue #77) : `switch` d'activation (`aldes/set/antil`) et `select` du jour (`aldes/set/antil_day`, `Lundi`…`Dimanche`), avec la méthode `antilegio` (`"0"` ou `"1".."7"`). États dérivés `aldes/state/antil` et `aldes/state/antil_day` ; le `binary_sensor` existant est repointé sur `state/antil` sans changer son `unique_id`.
+- **Anti-légionelles dans la WebUI** (issue #58) : statut actif/inactif, activation/désactivation et choix du jour dans le panneau « infos aldes ». Choisir un jour active la protection.
+- **API de rejeu** : `indicator.antilegionelles_jour` expose le jour ISO (`1..7`) ou `null`.
+
+### Changé
+- `aldes/state/sensor/AntiL` publie la valeur brute `0..7` au lieu de la réduire à `1`/`0`.
+
 ## [0.23.0] — 2026-11-30
 
 Stable de [0.23.0-beta2](../aldes-bridge-beta/CHANGELOG.md) : plausibilité des valeurs de télémétrie (zones et niveau ECS) et fin du log « reset usine » répété.
