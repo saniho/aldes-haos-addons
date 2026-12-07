@@ -4,6 +4,13 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.24.1-beta1] — 2026-12-07
+
+### Corrigé
+- **Capteurs HA `unavailable` lors des reconnexions de la box** (issue #79) : `aldes/state/available` ne suit plus la session TLS de la PAC. Il reste `online` tant que le bridge et sa connexion au broker fonctionnent ; le LWT signale toujours immédiatement la perte du bridge. Une micro-coupure de la box ne crée donc plus de trous dans l'historique HA.
+- **État du lien box séparé et débouncé** : `binary_sensor.aldes_box_connected` (`aldes/health/box_connected`) passe à `off` après 3 minutes sans session, et revient à `on` dès la reconnexion. `aldes/health/status` passe `degraded` avec le même délai. L'entité reste disponible tant que le bridge tourne.
+- **Cause des fermetures de session loguée** : chaque `session_down` enregistre désormais une raison (fermeture normale, erreur, teardown session brute) avec le `client_id` concerné, pour diagnostiquer les déconnexions côté add-on.
+
 ## [0.24.0-beta1] — 2026-12-01
 
 ### Ajouté
