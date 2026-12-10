@@ -4,6 +4,13 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.24.2] — 2026-12-10
+
+Stable de [0.24.2-beta1](../aldes-bridge-beta/CHANGELOG.md) : switch anti-légionelles stable sur les trames partielles.
+
+### Corrigé
+- **Switch anti-légionelles qui clignotait en `off`** (issue #77) : une trame de télémétrie ne transporte que les champs qui ont bougé, et l'absence de `AntiL` était interprétée comme `0` → `off` publié en retained sur `aldes/state/antil`. Le switch repassait à `on` à la trame suivante ou au republish périodique, d'où des créneaux `off` de 5 à 60 secondes plusieurs fois par heure. `AntiL` absent n'entraîne désormais aucune publication : le dernier état connu est conservé. `"0"`, `""` et `"null"` restent interprétés comme une désactivation, et les commandes `aldes/set/antil{,_day}` sont inchangées.
+
 ## [0.24.1] — 2026-12-10
 
 Stable de [0.24.1-beta1](../aldes-bridge-beta/CHANGELOG.md) : availability HA découplée du lien box.
