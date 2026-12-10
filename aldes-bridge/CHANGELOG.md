@@ -4,6 +4,13 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.25.1] — 2026-12-10
+
+Stable de [0.25.1-beta1](../aldes-bridge-beta/CHANGELOG.md) : revalidation de `index.html` après mise à jour.
+
+### Corrigé
+- **UI obsolète après mise à jour de l'add-on** (issue #92) : `index.html` était servi sans en-tête de cache ; le navigateur pouvait conserver l'ancien HTML et son ancien bundle JS, masquant les nouvelles fonctions (par exemple le renommage des zones) alors que la version affichée était à jour. `index.html` (route `/` et fallback SPA) est désormais servi avec `Cache-Control: no-cache, must-revalidate` ; les assets hashés conservent leur cache normal.
+
 ## [0.25.0] — 2026-12-10
 
 Stable de [0.25.0-beta1](../aldes-bridge-beta/CHANGELOG.md) : renommage des zones dans la WebUI.
