@@ -4,6 +4,13 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.25.0] — 2026-12-10
+
+Stable de [0.25.0-beta1](../aldes-bridge-beta/CHANGELOG.md) : renommage des zones dans la WebUI.
+
+### Ajouté
+- **Renommage des zones dans la WebUI** (issue #74) : un crayon sur chaque zone active permet de la renommer depuis les cartes « Zones climatisées » du dashboard et le tableau « Thermostats » de l'onglet « infos aldes ». `Entrée` ou ✓ valide, `Échap` ou ✕ annule ; 40 caractères maximum et un nom vide rétablit le libellé « Zone N ». Le nom est conservé localement dans `logs/config.json` (`zone_names`) : la box, le cloud Aldes, les topics MQTT, la discovery HA et les entités existantes ne changent pas.
+
 ## [0.24.2] — 2026-12-10
 
 Stable de [0.24.2-beta1](../aldes-bridge-beta/CHANGELOG.md) : switch anti-légionelles stable sur les trames partielles.
