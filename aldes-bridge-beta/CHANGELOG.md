@@ -4,6 +4,11 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.25.2-beta1] — 2026-12-12
+
+### Corrigé
+- **Clé `sensors:` dupliquée dans `profiles/tone-aquaair.yaml`** (issue #94) : la section `ha_discovery.entities` déclarait deux fois `sensors:`. PyYAML ne conservant que la dernière occurrence, le premier bloc (4 capteurs) était ignoré silencieusement. Les deux listes sont fusionnées en une seule, dans l'ordre `Text`, `MT0`, `UAM`, `MfAc`, `NED`, `TBBa`, `TBHa` ; aucune entité HA n'est ajoutée ni retirée. Un test charge désormais chaque profil avec un loader refusant les clés dupliquées.
+
 ## [0.25.1-beta1] — 2026-12-10
 
 ### Corrigé
