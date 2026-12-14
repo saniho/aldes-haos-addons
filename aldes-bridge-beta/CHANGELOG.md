@@ -4,6 +4,14 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.25.4-beta1] — 2026-12-14
+
+### Corrigé
+- **Compteurs d'énergie aberrants** (issue #95) : une trame de télémétrie décodée de travers pouvait faire passer un slot `Co*` à une valeur sentinelle (par exemple `4 194 304 000` kWh) ; la baisse suivante était capitalisée dans l'offset persistant et le total à vie restait faux définitivement (`4 194 304 225` kWh), y compris après redémarrage via le plancher retenu du broker. Les compteurs mensuels `Co*` sont désormais bornés dans `sanitize_telemetry()` (5 000 kWh/mois/famille par défaut, surchargeable par `energy_slot_max_kwh` dans le profil) : une trame hors plage est ignorée en bloc pour la famille concernée.
+- **Variations suspectes confirmées sur deux trames** : une baisse, ou une hausse supérieure à 500 kWh, n'est capitalisée qu'après confirmation par la trame suivante. Une baisse ou un pic transitoire (trame partielle) ne provoque plus de saut permanent du total.
+- **Plancher broker plus sûr** : il n'est appliqué que lorsque l'état local est absent (fichier de persistance perdu ou première trame), et une retenue aberrante (au-delà de 1 GWh) est ignorée au lieu d'écraser une correction locale à chaque redémarrage.
+- **Correction manuelle des totaux** : nouvelles routes `GET /api/energy` (état des totaux et des planchers) et `POST /api/energy/reset` (`{"key": "energy_heating_h", "total": 240}`) pour réinitialiser ou corriger un offset sans éditer les fichiers ni effacer les topics retenus à la main. Le prochain payload publie la valeur corrigée.
+
 ## [0.25.3-beta1] — 2026-12-14
 
 ### Corrigé
