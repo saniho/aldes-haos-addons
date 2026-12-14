@@ -4,6 +4,13 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.25.3] — 2026-12-14
+
+Stable de [0.25.3-beta1](../aldes-bridge-beta/CHANGELOG.md) : températures du ballon ECS aberrantes.
+
+### Corrigé
+- **Température du ballon ECS passant ponctuellement à 0 °C** (issue #87) : la box envoie parfois `TBHa` (et par extension `TBBa`) à `0` pendant plusieurs secondes à plusieurs heures, alors que le ballon est à 45–60 °C. Les températures du ballon sont désormais bornées par le profil PAC (`hot_water_temp_fields` / `hot_water_temp_min` / `hot_water_temp_max`, plage retenue 1–95 °C) : une valeur à 0 ou négative est retirée de la trame, comme pour le niveau ECS `NED`. La dernière valeur valide est conservée dans l'état, l'historique et Home Assistant (aucune publication retained à 0).
+
 ## [0.25.2] — 2026-12-14
 
 Stable de [0.25.2-beta1](../aldes-bridge-beta/CHANGELOG.md) : clé `sensors:` dupliquée dans le profil.
