@@ -4,6 +4,11 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.25.5-beta1] — 2026-12-15
+
+### Corrigé
+- **Faux positif « DNS systeme resolu vers le bridge »** (issue #98) : le check *DNS systeme (dnsmasq)* du panneau Diagnostic comparait l'IP renvoyée par le DNS local à `state._azure_ip`, qui est l'IP **réelle d'Azure** résolue par DoH au démarrage et non celle du bridge. Dès que dnsmasq relayait correctement la requête vers Azure, les deux IP étaient identiques et le check affichait un `!` avec « resolu vers le bridge ! » alors que la résolution était bonne — et le check passait en `ko`, empêchant le diagnostic d'être entièrement vert. La détection de boucle repose désormais sur les plages loopback et privées (RFC 1918) : une IP publique identique à celle du DoH est considérée comme correcte, seule une IP locale déclenche l'alerte.
+
 ## [0.25.4-beta1] — 2026-12-14
 
 ### Corrigé
