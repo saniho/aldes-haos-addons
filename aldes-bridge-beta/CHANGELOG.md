@@ -4,6 +4,18 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.25.6-beta1] — 2026-12-17
+
+### Corrigé
+- **Les 11 alertes Dependabot ouvertes sur la chaîne de build frontend** : `vite` 5.4.21 → 7.3.8 referme les 9 advisories vite (dont l'exécution de code à distance sur le dev server exposé au réseau, CVE-2026-140097, sévérité critique), `esbuild` 0.21.5 → 0.28.2 (transitif de vite 7, advisory GHSA-67mh-4wv8-2f99), `source-map-js` 1.2.1 → 1.3.0 (DoS), et par précaution `nanoid` 3.3.17 → 3.3.20 (DoS) et `semver` 6.3.1 → 6.3.2 (ReDoS, advisory publié le 2026-12-15). Aucun de ces paquets n'est livré dans l'image finale — le build est multi-stage et seule la copie de `dist/` part dans le runtime ; le risque concernait donc l'environnement de développement. `vite` 5 étant fin de vie, aucun correctif n'existait sur la branche 5.x : le passage à 7.3.8 était la seule voie, et il se fait sans changer `@vitejs/plugin-react` (peer `^7.0.0` déjà satisfait par la 4.7.0).
+
+### Changé
+- **Dev server Vite lié à `127.0.0.1`** au lieu de `0.0.0.0` (`web/vite.config.ts`) : le serveur de développement n'est plus joignable depuis le réseau, ce qui neutralise la condition préalable de la CVE critique ci-dessus. Le build de production et les tests E2E ne sont pas concernés (Playwright sert `web/dist` via le backend Python, pas le dev server).
+- **Node 20 → Node 22** : `node:22-alpine` dans le Dockerfile du bridge et `node-version: '22'` dans la CI, plus `node:22-alpine` dans le Dockerfile de l'add-on beta. Node 20 est en fin de vie depuis avril 2026 ; vite 7.3.8 exige `^20.19.0 || >=22.12.0`.
+
+### Ajouté
+- **`.github/dependabot.yml`** : trois écosystèmes suivis (npm dans `/web`, pip à la racine, github-actions) avec des groupes de mise à jour. Le groupe `vite-toolchain` associe `vite`, `@vitejs/plugin-react` et `esbuild` — les deux PR Dependabot ouvertes le 2026-12-17 (vers vite 8.4.4) échouaient sur `npm ci` avec un `ERESOLVE` car `@vitejs/plugin-react@4.7.0` n'accepte que `vite@^4 || ^5 || ^6 || ^7` ; grouper ces trois paquets évite qu'un saut de version majeur ne casse plus la CI.
+
 ## [0.25.5-beta1] — 2026-12-15
 
 ### Corrigé
