@@ -4,6 +4,15 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.26.0-beta1] — 2026-12-21
+
+### Ajouté
+- **Renvoi automatique d'une consigne non appliquée par la PAC** (issue #104) : quand une trame `UsC<zone>` relevée diffère de la consigne demandée, le bridge renvoie la commande au lieu d'attendre passivement puis de la supprimer après deux relevés non concordants. Le renvoi rejoue à l'identique les paramètres exacts de l'envoi initial (topic, payload, qos, mémorisés avec la consigne), avec les règles suivantes : au plus tôt **60 s après le dernier envoi** (un écart observé en rafale ne déclenche rien et ne consomme pas de tentative), au plus **2 renvois par consigne** (3 envois au total), et seulement si **la session box est active** et que **le mode n'a pas changé** depuis l'envoi initial. Passé ce budget — ou si un renvoi est impossible — la consigne est rejetée définitivement comme par le passé (événement `status=rejected` dans le journal). Chaque renvoi est journalisé (événement `status=retry`).
+- **`POST /api/consigne` accepte les paramètres d'envoi** (`send: {"topic", "payload", "qos"}`) : une consigne enregistrée depuis la WebUI mémorise l'envoi réellement effectué et bénéficie du même renvoi automatique que les commandes passées par Home Assistant.
+
+### Changé
+- **Affichage des consignes en attente** : le panneau « infos aldes » et le dashboard affichent « renvoi N/2 » lorsqu'un renvoi a déjà été effectué, et l'événement `consigne` transporte les compteurs `attempts`/`resends` réels (au lieu d'un `attempts` figé à 2 à la rejection). Une rejection retire immédiatement la consigne de l'affichage.
+
 ## [0.25.6-beta1] — 2026-12-17
 
 ### Corrigé
