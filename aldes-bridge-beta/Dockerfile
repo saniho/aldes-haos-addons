@@ -3,7 +3,7 @@ FROM node:22-alpine AS web
 ARG CACHEBUST=v0.26.0-beta1
 RUN echo "Cache bust: $CACHEBUST" && date
 RUN apk add --no-cache git
-RUN git clone --depth 1 --branch v0.25.6-beta1 https://github.com/saniho/aldes-bridge.git /src
+RUN git clone --depth 1 --branch v0.26.0-beta1 https://github.com/saniho/aldes-bridge.git /src
 WORKDIR /src/web
 RUN npm ci --no-audit --no-fund && npm run build
 
