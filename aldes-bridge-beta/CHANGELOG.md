@@ -4,6 +4,11 @@ Toutes les versions notables de Aldes Bridge Add-on.
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.26.0-beta2] — 2026-12-22
+
+### Ajouté
+- **Annulation d'une consigne en cas de modification externe** (issue #104) : la valeur `UsC<zone>` relevée est désormais comparée à une *baseline* (dernière setpoint connue avant l'envoi) et à toutes les valeurs demandées pendant l'épisode. Si elle est **inconnue de l'épisode** (ex. quelqu'un change la consigne depuis le panneau mural), la consigne en attente est **annulée sans renvoi** (nouvel événement `status=superseded`), au lieu d'être renvoyée par-dessus la décision de l'utilisateur puis rejetée. L'annulation est immédiate (pas de garde de 60 s) et ne consomme aucune tentative ; si la valeur relevée correspond à la baseline ou à une valeur déjà demandée (double pression 19 → 18 → 17), c'est un échec d'application et le renvoi automatique s'applique comme avant.
+
 ## [0.26.0-beta1] — 2026-12-21
 
 ### Ajouté
